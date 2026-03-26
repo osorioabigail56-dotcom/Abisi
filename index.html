@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Leo ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: #f5e6c8;
+    font-family: 'Dancing Script', cursive;
+    overflow: hidden;
+}
+
+/* Fondo papel antiguo */
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.imgur.com/8Km9tLL.png');
+    opacity: 0.3;
+}
+
+/* SOBRE */
+.sobre {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 130px;
+    background: #ffb6c1;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.sobre:before {
+    content: "";
+    position: absolute;
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-bottom: 70px solid #ff69b4;
+    top: -70px;
+}
+
+/* CARTA */
+.carta {
+    position: absolute;
+    width: 80%;
+    max-width: 500px;
+    height: 60%;
+    background: white;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, 100%);
+    padding: 20px;
+    border-radius: 10px;
+    opacity: 0;
+    transition: 1s;
+    overflow-y: auto;
+}
+
+.carta.mostrar {
+    transform: translate(-50%, -50%);
+    opacity: 1;
+}
+
+/* BOTÓN */
+button {
+    background: #ff69b4;
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+/* CORAZONES */
+.corazon {
+    position: absolute;
+    color: red;
+    animation: flotar 5s linear infinite;
+}
+
+@keyframes flotar {
+    from { transform: translateY(100vh); opacity:1; }
+    to { transform: translateY(-10vh); opacity:0; }
+}
+
+/* PROPUESTA FINAL */
+.propuesta {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: black;
+    color: white;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-size: 30px;
+    text-align:center;
+}
+
+.propuesta button {
+    font-size:20px;
+    background: red;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MÚSICA -->
+<iframe id="musicaYT" width="0" height="0"
+src="https://www.youtube.com/embed/JkK8g6FMEXE?enablejsapi=1"
+frameborder="0">
+</iframe>
+
+<!-- SOBRE -->
+<div class="sobre" onclick="abrirCarta()"></div>
+
+<!-- CARTA -->
+<div class="carta" id="carta">
+    <h2>Para ti, Leo ❤️</h2>
+    <p>
+    Desde aquel momento en que llegaste a mi vida, todo cambió…  
+    como si el mundo se hubiera llenado de colores que antes no veía.  
+    Cada risa tuya, cada palabra, cada instante…  
+    se volvió mi lugar favorito.  
+
+    No sé cómo explicarlo, pero contigo todo se siente correcto,  
+    como si mi corazón supiera que siempre fue contigo.  
+
+    ✨ Eres mi casualidad favorita. ✨  
+    </p>
+
+    <button onclick="mostrarPropuesta()">💍 Tengo algo para ti</button>
+    <button onclick="toggleMusica()">🎶 Nuestra canción</button>
+</div>
+
+<!-- PROPUESTA -->
+<div class="propuesta" id="propuesta">
+    <p>¿Te gustaría seguir creando esta historia conmigo? ❤️</p>
+    <button onclick="respuesta()">Sí 💖</button>
+</div>
+
+<script>
+// ABRIR CARTA
+function abrirCarta() {
+    document.getElementById("carta").classList.add("mostrar");
+    crearCorazones();
+}
+
+// CORAZONES
+function crearCorazones() {
+    setInterval(() => {
+        let corazon = document.createElement("div");
+        corazon.className = "corazon";
+        corazon.innerHTML = "❤️";
+        corazon.style.left = Math.random()*100+"%";
+        corazon.style.fontSize = (Math.random()*20+10)+"px";
+        document.body.appendChild(corazon);
+
+        setTimeout(()=>corazon.remove(),5000);
+    },300);
+}
+
+// PROPUESTA
+function mostrarPropuesta() {
+    document.getElementById("propuesta").style.display="flex";
+}
+
+// RESPUESTA
+function respuesta() {
+    alert("Sabía que dirías que sí ❤️✨");
+}
+
+// MÚSICA
+let reproduciendo = false;
+let iframe = document.getElementById("musicaYT");
+
+function toggleMusica() {
+    if (!reproduciendo) {
+        iframe.src += "&autoplay=1&loop=1&playlist=JkK8g6FMEXE";
+        reproduciendo = true;
+    } else {
+        iframe.src = "https://www.youtube.com/embed/JkK8g6FMEXE?enablejsapi=1";
+        reproduciendo = false;
+    }
+}
+</script>
+
+</body>
+</html>et poemas=[
+        "Eres mi sueño hecho realidad 💖",
+        "Contigo todo es magia ✨",
+        "Tu amor es mi hogar ❤️"
+    ];
+    document.getElementById("poema").innerText=
+        poemas[Math.floor(Math.random()*poemas.length)];
+}
+
+/* SELLO */
+function cambiarSello(s){
+    document.getElementById("sello").innerText=s;
+}
+
+</script>
+
+</body>
+</html>
